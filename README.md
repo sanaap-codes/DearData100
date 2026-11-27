@@ -1,10 +1,8 @@
 # DearData100
 Creative Coding - Dear Data 100 Assignment
 
-Topic: What People Do On The Train:
-Everyday, hundreds of people travel by train, each spending that time differently. Some passengers keep themselves entertained using phones, books or have conversations, while others sit quietly or close their eyes.
-I have decided to record this data and observe what passengers on trains do. This includes whether they are sitting or standing, and the activities they carry out, such as using their phone, talking, eating, reading a book, sleeping and sitting quietly. I am collecting this data during different times of the day; in the morning, on my way to University and in the afternoon, on my way home.
+My original topic was what people did on the train, where I recorded and observed what passengers on the train did, including using their phone, talking and eating. I had collected multiple data items, however, was not enthusiastic about the topic and felt like it lacked creativity. So I changed my topic and started collecting data on something that was more exciting.
 
-Progress:
-So far, I have recorded a total of 123 data items from the morning and afternoon of different days, which contain information about people's activities and whether they are sitting or standing. Also, for now, I have recorded this data on the notes app on my phone as it is the most convenient way.
+I chose to collect data about the drinks I have throughout the week because I wanted to see what I drank daily and if I had any habits. I recorded the day, drink including water, Rubicon Mango, iced coffee, tea, matcha, soda and milk, and the amount, recording it in cups. This topic will allow me to see which drinks I have more, and I can also use colors and sizes in my sketch.
+
 
