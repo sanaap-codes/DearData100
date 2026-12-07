@@ -1,14 +1,24 @@
-Fish fish1;
-Fish fish2;
+//Array of Strings to store file lines
+String[] lines;
 
 void setup() {
-  size(600, 300);
-  fish1 = new Fish("milk", 100, 100, 0.5);
-  fish2 = new Fish("matcha", 400, 200, 1.75);
+  size(1200, 700);
+  noLoop(); //Picture doesnt change
+  lines = loadStrings("data.txt");
 }
 
 void draw() {
   background(#2BD1ED);
-  fish1.display();
-  fish2.display();
+  
+  //For loop which skips header, splits each line at commas, and assigns values
+  for (int row=1; row<lines.length; row+=1) {
+    String[] parts = split(lines[row], ',');
+    
+    String day = parts[0];
+    String drink = parts[1];
+    float amount = float(parts[2]);
+    
+    Fish f = new Fish(drink, 30+ row*11, 150, amount);
+    f.display();
+  }
 }
