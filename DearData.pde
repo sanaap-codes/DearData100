@@ -3,6 +3,7 @@ String[] lines; //Array of Strings to store file lines
 String[] days = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"};
 String[] dayLabels = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
 String[] drinkNames = {"water", "milk", "rubiconMango", "icedCoffee", "tea", "matcha", "soda", "juice"};
+float[] drinkAmounts = {0.5, 1, 1.5, 2};
 
 //FONTS
 PFont labelFont;
@@ -27,6 +28,7 @@ void draw() {
   drawBlocks();
   drawFishes();
   drawColourKey();
+  drawSizeKey();
 }
 
 //FUNCTION TO DRAW BLOCKS & ADD LABELS
@@ -95,9 +97,31 @@ void drawColourKey() {
     float keyX = 75 + i * 115;
     Fish keyFish = new Fish(drinkNames[i], keyX, 640, 1);
     keyFish.display();
+    
     fill(255);
     textAlign(CENTER);
     textFont(keyFont);
     text(drinkNames[i], keyX, 670);
+  }
+}
+
+//FUNCTION TO DRAW SIZE KEY
+void drawSizeKey() {
+  //Key heading
+  fill(#99C0FC);
+  textFont(keyFont);
+  textAlign(RIGHT);
+  text("Size = amount", width-margin, blockTop+10);
+  
+  //For loop, goes through each drink amount, and displays fish size with name
+  for (int i=0; i<drinkAmounts.length; i+=1) {
+    float keyY = 75 + i * 65;
+    Fish keyFish = new Fish("water", width-margin-35, keyY, drinkAmounts[i]);
+    keyFish.display();
+    
+    fill(255);
+    textAlign(CENTER);
+    textFont(keyFont);
+    text(str(drinkAmounts[i]), width-margin-40, keyY+30);
   }
 }
