@@ -5,6 +5,12 @@ String[] dayLabels = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "S
 String[] drinkNames = {"water", "milk", "rubiconMango", "icedCoffee", "tea", "matcha", "soda", "juice"};
 float[] drinkAmounts = {0.5, 1, 1.5, 2};
 
+//DATA FOR INTERACTIVITY
+String chosenDay = ""; //Hold text
+String chosenDrink = "";
+String chosenAmount = "";
+boolean clicked = false;
+
 //FONTS
 PFont labelFont;
 PFont keyFont;
@@ -16,7 +22,6 @@ float blockTop = 40; //How far down block starts
 
 void setup() {
   size(1100, 700);
-  noLoop();
   
   lines = loadStrings("data.txt");
   labelFont = loadFont("BerlinSansFB-Reg-17.vlw");
@@ -30,6 +35,7 @@ void draw() {
   drawColourKey();
   drawSizeKey();
   drawInformationBox();
+  clicked = false; //New data won't show unless mouse clicked again
 }
 
 //FUNCTION TO DRAW BLOCKS & ADD LABELS
@@ -82,6 +88,13 @@ void drawFishes() {
     //Create fish object and draw
     Fish f = new Fish(drink, x, y, amount);
     f.display();
+    
+    //If flag is true (mouse clicked), and clicked above fish's body then set data
+    if (clicked && dist(mouseX, mouseY, x, y) < f.fishLength / 3) {
+      chosenDay = day;
+      chosenDrink = drink;
+      chosenAmount = str(amount);
+    }
   }
 }
 
@@ -140,7 +153,13 @@ void drawInformationBox() {
   textFont(keyFont);
   text("Drink info", width-120, height-320);
   fill(255);
-  text("Day: ", width-145, height-290);
-  text("Drink: ", width-145, height-260);
-  text("Amount: ", width-145, height-230);
+  textSize(14);
+  text("Day: " + chosenDay, width-145, height-290);
+  text("Drink: " + chosenDrink, width-145, height-260);
+  text("Amount: " + chosenAmount, width-145, height-230);
+}
+
+//FUNCTION TO SET FLAG TO TRUE IF MOUSE IS CLICKED
+void mousePressed() {
+  clicked = true;
 }
