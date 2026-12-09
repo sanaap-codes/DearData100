@@ -15,7 +15,7 @@ float margin = 15; //Gap from sketch sides
 float blockTop = 40; //How far down block starts
 
 void setup() {
-  size(1050, 700);
+  size(1100, 700);
   noLoop();
   
   lines = loadStrings("data.txt");
@@ -29,6 +29,7 @@ void draw() {
   drawFishes();
   drawColourKey();
   drawSizeKey();
+  drawInformationBox();
 }
 
 //FUNCTION TO DRAW BLOCKS & ADD LABELS
@@ -124,4 +125,22 @@ void drawSizeKey() {
     textFont(keyFont);
     text(str(drinkAmounts[i]), width-margin-40, keyY+30);
   }
+}
+
+//FUNCTION TO DRAW INFORMATION BOX
+void drawInformationBox() {
+  //Draw box
+  fill(#23395d);
+  noStroke();
+  rect(width-160, height-350, 150, 160, 8);
+  
+  //Add text
+  fill(#99C0FC);
+  textAlign(TOP, LEFT);
+  textFont(keyFont);
+  text("Drink info", width-120, height-320);
+  fill(255);
+  text("Day: ", width-145, height-290);
+  text("Drink: ", width-145, height-260);
+  text("Amount: ", width-145, height-230);
 }
